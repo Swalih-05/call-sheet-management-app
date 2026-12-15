@@ -7,6 +7,7 @@ import SaveStatus from '../components/SaveStatus';
 import SceneForm from '../components/SceneForm';
 import SceneList from '../components/SceneList';
 import ShootInfoForm from '../components/ShootInfoForm';
+import { getTranslations } from '../utils/i18n';
 import { sortScenesChronologically } from '../utils/sortScenes';
 import {
   createEmptyCallSheet,
@@ -30,8 +31,9 @@ function serializeContent(data) {
   });
 }
 
-export default function CreatorPage() {
+export default function CreatorPage({ lang = 'en' }) {
   const navigate = useNavigate();
+  const t = getTranslations(lang);
 
   const [savedData, setSavedData] = useState(() => loadCallSheet());
   const [callSheet, setCallSheet] = useState(
@@ -44,8 +46,8 @@ export default function CreatorPage() {
   const [saveNotice, setSaveNotice] = useState(false);
 
   useEffect(() => {
-    document.title = 'Creator Dashboard | Call Sheet Manager';
-  }, []);
+    document.title = `${t.creatorTitle} | ${t.appName}`;
+  }, [t.creatorTitle, t.appName]);
 
   const sortedScenes = useMemo(
     () => sortScenesChronologically(callSheet.scenes),
@@ -95,7 +97,6 @@ export default function CreatorPage() {
     setCallSheet((prev) => ({
       ...prev,
       cast: prev.cast.filter((c) => c.id !== castId),
-      // Safely remove deleted cast member's association from all scenes
       scenes: prev.scenes.map((scene) => ({
         ...scene,
         castIds: (scene.castIds || []).filter((id) => id !== castId),
@@ -145,19 +146,19 @@ export default function CreatorPage() {
     const nextErrors = {};
 
     if (!callSheet.shootDate) {
-      nextErrors.shootDate = 'Shoot date is required.';
+      nextErrors.shootDate = 'errShootDateRequired';
     }
     if (!callSheet.shootingLocation.trim()) {
-      nextErrors.shootingLocation = 'Shooting location is required.';
+      nextErrors.shootingLocation = 'errLocationRequired';
     }
     if (!callSheet.generalCrewCall) {
-      nextErrors.generalCrewCall = 'General crew call is required.';
+      nextErrors.generalCrewCall = 'errGeneralCrewCallRequired';
     }
     if (callSheet.cast.length === 0) {
-      nextErrors.cast = 'Add at least one cast member before saving.';
+      nextErrors.cast = 'errCastRequired';
     }
     if (callSheet.scenes.length === 0) {
-      nextErrors.scenes = 'Add at least one scene before saving.';
+      nextErrors.scenes = 'errSceneRequired';
     }
 
     setErrors(nextErrors);
@@ -189,16 +190,17 @@ export default function CreatorPage() {
       {/* Page Header & Primary Actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Call Sheet Creator
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            {t.creatorTitle}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Manage production details, cast call times, and scene-cast schedules.
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            {t.creatorSubtitle}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <SaveStatus
+            lang={lang}
             hasSavedData={hasSavedData}
             hasUnsavedChanges={hasUnsavedChanges}
             lastSavedAt={savedData?.lastSavedAt}
@@ -207,16 +209,17 @@ export default function CreatorPage() {
           <button
             type="button"
             onClick={() => navigate('/preview')}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Eye className="h-4 w-4" aria-hidden="true" />
-            <span>Preview Call Sheet</span>
+            <span>{t.previewCallSheet}</span>
           </button>
         </div>
       </div>
 
       {/* 1. Production and Shooting Information */}
       <ShootInfoForm
+        lang={lang}
         data={callSheet}
         errors={errors}
         onChange={handleShootInfoChange}
@@ -225,27 +228,28 @@ export default function CreatorPage() {
       {/* 2. Cast Management */}
       <section
         aria-labelledby="cast-management-heading"
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2
               id="cast-management-heading"
-              className="text-base font-semibold text-slate-900"
+              className="text-base font-semibold text-slate-900 dark:text-slate-100"
             >
-              2. Cast Management
+              {t.castSectionHeading}
             </h2>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Add actors with automatic cast numbers, call times, makeup, and on-set times.
+            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              {t.castSectionSubtitle}
             </p>
           </div>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             {callSheet.cast.length}
           </span>
         </div>
 
         <CastForm
           key={editingCast ? editingCast.id : 'new-cast'}
+          lang={lang}
           cast={callSheet.cast}
           editingCast={editingCast}
           onSaveCast={handleSaveCast}
@@ -253,12 +257,13 @@ export default function CreatorPage() {
         />
 
         {errors.cast && (
-          <p className="text-xs font-medium text-red-600" role="alert">
-            {errors.cast}
+          <p className="text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+            {t[errors.cast]}
           </p>
         )}
 
         <CastList
+          lang={lang}
           cast={callSheet.cast}
           editingCastId={editingCast?.id}
           onEdit={(member) => setEditingCast(member)}
@@ -269,27 +274,28 @@ export default function CreatorPage() {
       {/* 3. Scene Schedule */}
       <section
         aria-labelledby="scene-management-heading"
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2
               id="scene-management-heading"
-              className="text-base font-semibold text-slate-900"
+              className="text-base font-semibold text-slate-900 dark:text-slate-100"
             >
-              3. Scene Schedule
+              {t.sceneSectionHeading}
             </h2>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Associate participating cast members with each scene. Sorted chronologically.
+            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              {t.sceneSectionSubtitle}
             </p>
           </div>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             {sortedScenes.length}
           </span>
         </div>
 
         <SceneForm
           key={editingScene ? editingScene.id : 'new-scene'}
+          lang={lang}
           scenes={callSheet.scenes}
           cast={callSheet.cast}
           editingScene={editingScene}
@@ -298,12 +304,13 @@ export default function CreatorPage() {
         />
 
         {errors.scenes && (
-          <p className="text-xs font-medium text-red-600" role="alert">
-            {errors.scenes}
+          <p className="text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+            {t[errors.scenes]}
           </p>
         )}
 
         <SceneList
+          lang={lang}
           scenes={sortedScenes}
           cast={callSheet.cast}
           editingSceneId={editingScene?.id}
@@ -317,12 +324,10 @@ export default function CreatorPage() {
         {saveNotice && (
           <div
             role="status"
-            className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800"
+            className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
           >
             <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              Call sheet saved. Click Preview Call Sheet to view, download, or share the PDF.
-            </span>
+            <span>{t.saveSuccessMessage}</span>
           </div>
         )}
 
@@ -332,7 +337,7 @@ export default function CreatorPage() {
           className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 sm:w-auto"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
-          <span>{hasSavedData ? 'Save Changes' : 'Save Call Sheet'}</span>
+          <span>{hasSavedData ? t.saveChanges : t.saveCallSheet}</span>
         </button>
       </div>
     </main>

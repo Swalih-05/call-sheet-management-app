@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Print styles for clean fallback when using browser Print -> Save as PDF */
 @media print {
+  html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
@@ -11,7 +13,15 @@
     display: none !important;
   }
 
+  .print-sheet,
+  .print-sheet * {
+    background-color: transparent !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+
   .print-sheet {
+    background: #ffffff !important;
     box-shadow: none !important;
     border: none !important;
     margin: 0 !important;

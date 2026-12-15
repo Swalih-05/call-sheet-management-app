@@ -7,33 +7,39 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import { getTranslations } from '../utils/i18n';
 
-export default function ShootInfoForm({ data, errors, onChange }) {
+export default function ShootInfoForm({ lang = 'en', data, errors, onChange }) {
+  const t = getTranslations(lang);
+
+  const inputClass =
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500';
+
+  const labelClass =
+    'mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300';
+
   return (
     <section
       aria-labelledby="shoot-info-heading"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+      className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-5">
         <h2
           id="shoot-info-heading"
-          className="text-base font-semibold text-slate-900"
+          className="text-base font-semibold text-slate-900 dark:text-slate-100"
         >
-          1. Production and Shooting Information
+          {t.shootInfoHeading}
         </h2>
-        <p className="mt-0.5 text-sm text-slate-500">
-          Set the shoot day, call times, location, and key production leads.
+        <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+          {t.shootInfoSubtitle}
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div>
-          <label
-            htmlFor="production-name"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="production-name" className={labelClass}>
             <Building2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Production Name
+            {t.productionNameLabel}
           </label>
           <input
             id="production-name"
@@ -41,162 +47,138 @@ export default function ShootInfoForm({ data, errors, onChange }) {
             value={data.productionName}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700"
+            className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="shoot-day"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="shoot-day" className={labelClass}>
             <Clapperboard className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Shoot Day
+            {t.shootDayLabel}
           </label>
           <input
             id="shoot-day"
             type="text"
-            placeholder="e.g., Shoot Day 02"
+            placeholder={t.shootDayPlaceholder}
             value={data.shootDay}
             onChange={(e) => onChange('shootDay', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="shoot-date"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="shoot-date" className={labelClass}>
             <Calendar className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Shoot Date
+            {t.shootDateLabel}
           </label>
           <input
             id="shoot-date"
             type="date"
             value={data.shootDate}
             onChange={(e) => onChange('shootDate', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
           {errors.shootDate && (
-            <p className="mt-1 text-xs font-medium text-red-600" role="alert">
-              {errors.shootDate}
+            <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+              {t[errors.shootDate]}
             </p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="general-crew-call"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="general-crew-call" className={labelClass}>
             <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            General Crew Call
+            {t.generalCrewCallLabel}
           </label>
           <input
             id="general-crew-call"
             type="time"
             value={data.generalCrewCall}
             onChange={(e) => onChange('generalCrewCall', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
           {errors.generalCrewCall && (
-            <p className="mt-1 text-xs font-medium text-red-600" role="alert">
-              {errors.generalCrewCall}
+            <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+              {t[errors.generalCrewCall]}
             </p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="shooting-call"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="shooting-call" className={labelClass}>
             <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Shooting Call
+            {t.shootingCallLabel}
           </label>
           <input
             id="shooting-call"
             type="time"
             value={data.shootingCall}
             onChange={(e) => onChange('shootingCall', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="estimated-wrap"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="estimated-wrap" className={labelClass}>
             <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Estimated Wrap
+            {t.estimatedWrapLabel}
           </label>
           <input
             id="estimated-wrap"
             type="time"
             value={data.estimatedWrap}
             onChange={(e) => onChange('estimatedWrap', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="shooting-location"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="shooting-location" className={labelClass}>
             <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Shooting Location
+            {t.shootingLocationLabel}
           </label>
           <input
             id="shooting-location"
             type="text"
-            placeholder="e.g., Fort Kochi Heritage Street"
+            placeholder={t.shootingLocationPlaceholder}
             value={data.shootingLocation}
             onChange={(e) => onChange('shootingLocation', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
           {errors.shootingLocation && (
-            <p className="mt-1 text-xs font-medium text-red-600" role="alert">
-              {errors.shootingLocation}
+            <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+              {t[errors.shootingLocation]}
             </p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="director-name"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="director-name" className={labelClass}>
             <UserCheck className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Director Name
+            {t.directorNameLabel}
           </label>
           <input
             id="director-name"
             type="text"
-            placeholder="e.g., Tharun Moorthy"
+            placeholder={t.directorNamePlaceholder}
             value={data.directorName}
             onChange={(e) => onChange('directorName', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="production-manager-name"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="production-manager-name" className={labelClass}>
             <Users className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Production Manager Name
+            {t.productionManagerNameLabel}
           </label>
           <input
             id="production-manager-name"
             type="text"
-            placeholder="e.g., Rajesh Krishnan"
+            placeholder={t.productionManagerNamePlaceholder}
             value={data.productionManagerName}
             onChange={(e) => onChange('productionManagerName', e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={inputClass}
           />
         </div>
       </div>

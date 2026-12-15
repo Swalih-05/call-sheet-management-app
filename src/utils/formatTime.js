@@ -12,7 +12,7 @@ export function formatTime12h(time24) {
   return `${displayHour}:${String(minutes).padStart(2, '0')} ${period}`;
 }
 
-export function formatDateReadable(dateStr) {
+export function formatDateReadable(dateStr, lang = 'en') {
   if (!dateStr) return '—';
 
   const parts = dateStr.split('-').map(Number);
@@ -20,7 +20,7 @@ export function formatDateReadable(dateStr) {
 
   const [year, month, day] = parts;
   const date = new Date(year, month - 1, day);
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(lang === 'ml' ? 'ml-IN' : 'en-US', {
     weekday: 'short',
     year: 'numeric',
     month: 'short',
@@ -28,27 +28,37 @@ export function formatDateReadable(dateStr) {
   });
 }
 
-export function formatDateHeader(dateStr) {
+export function formatDateHeader(dateStr, lang = 'en') {
   if (!dateStr) return '—';
 
   const parts = dateStr.split('-').map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return dateStr.toUpperCase();
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return lang === 'ml' ? dateStr : dateStr.toUpperCase();
+  }
 
   const [year, month, day] = parts;
   const date = new Date(year, month - 1, day);
-  return date
-    .toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
-    .toUpperCase();
+  const formatted = date.toLocaleDateString(lang === 'ml' ? 'ml-IN' : 'en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  return lang === 'ml' ? formatted : formatted.toUpperCase();
 }
 
-export function formatShootDayLabel(shootDay) {
+export function formatShootDayLabel(shootDay, lang = 'en') {
   const trimmed = String(shootDay || '').trim();
   if (!trimmed) return '';
+
+  if (lang === 'ml') {
+    const numMatch = trimmed.match(/\d+/);
+    if (numMatch && (/^\d+$/.test(trimmed) || /^(shoot\s*)?day\s*\d+$/i.test(trimmed))) {
+      return `ഷൂട്ടിംഗ് ദിവസം ${numMatch[0].padStart(2, '0')}`;
+    }
+    return trimmed;
+  }
 
   const upper = trimmed.toUpperCase();
   if (upper.startsWith('SHOOT DAY')) {
@@ -63,12 +73,12 @@ export function formatShootDayLabel(shootDay) {
   return upper;
 }
 
-export function formatTimestampTime(isoString) {
+export function formatTimestampTime(isoString, lang = 'en') {
   if (!isoString) return '';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return '';
 
-  return date.toLocaleTimeString('en-US', {
+  return date.toLocaleTimeString(lang === 'ml' ? 'ml-IN' : 'en-US', {
     hour: 'numeric',
     minute: '2-digit',
   });
