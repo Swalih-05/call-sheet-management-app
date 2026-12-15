@@ -7,7 +7,11 @@ import {
   formatTimestampTime,
 } from './formatTime';
 import { getTranslations } from './i18n';
-import { getSceneCastDisplay, sortScenesChronologically } from './sortScenes';
+import {
+  getSceneCastDisplay,
+  getSceneDescription,
+  sortScenesChronologically,
+} from './sortScenes';
 import { PRODUCTION_HOUSE_NAME } from './storage';
 
 let cachedFontBase64 = null;
@@ -47,7 +51,11 @@ function containsMalayalam(callSheet) {
     callSheet.shootingLocation,
     callSheet.directorName,
     callSheet.productionManagerName,
-    ...(callSheet.scenes || []).flatMap((s) => [s.sceneNumber, s.description]),
+    ...(callSheet.scenes || []).flatMap((s) => [
+      s.sceneNumber,
+      s.description,
+      s.descriptionMl,
+    ]),
     ...(callSheet.cast || []).flatMap((c) => [c.actorName, c.characterName]),
   ];
   return textFields.some((val) => val && malayalamRegex.test(String(val)));
@@ -186,7 +194,7 @@ async function buildPdfDocument(callSheet, lang = 'en') {
 
   sortedScenes.forEach((scene, idx) => {
     const descLines = doc.splitTextToSize(
-      scene.description || '',
+      getSceneDescription(scene, lang),
       contentWidth - 220
     );
     const rowHeight = Math.max(26, descLines.length * 14 + 12);

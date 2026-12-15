@@ -19,6 +19,9 @@ export default function SceneForm({
   const [description, setDescription] = useState(
     editingScene?.description || ''
   );
+  const [descriptionMl, setDescriptionMl] = useState(
+    editingScene?.descriptionMl || ''
+  );
   const [shootingTime, setShootingTime] = useState(
     editingScene?.shootingTime || ''
   );
@@ -70,6 +73,7 @@ export default function SceneForm({
       id: editingScene ? editingScene.id : crypto.randomUUID(),
       sceneNumber: trimmedNumber,
       description: trimmedDesc,
+      descriptionMl: descriptionMl.trim(),
       shootingTime,
       castIds: activeCastIds,
     });
@@ -77,6 +81,7 @@ export default function SceneForm({
     if (!editingScene) {
       setSceneNumber('');
       setDescription('');
+      setDescriptionMl('');
       setShootingTime('');
       setSelectedCastIds([]);
     }
@@ -141,6 +146,23 @@ export default function SceneForm({
             className={inputClass}
           />
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="scene-description-ml" className={labelClass}>
+          {t.sceneDescriptionMlLabel}{' '}
+          <span className="text-slate-400 dark:text-slate-500">
+            {t.optionalTag}
+          </span>
+        </label>
+        <input
+          id="scene-description-ml"
+          type="text"
+          placeholder={t.sceneDescriptionMlPlaceholder}
+          value={descriptionMl}
+          onChange={(e) => setDescriptionMl(e.target.value)}
+          className={inputClass}
+        />
       </div>
 
       {/* Participating Cast Checkboxes */}

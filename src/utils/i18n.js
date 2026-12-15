@@ -136,6 +136,8 @@ export const TRANSLATIONS = {
     sceneNumberPlaceholder: 'e.g., 3',
     sceneDescriptionLabel: 'Scene Description',
     sceneDescriptionPlaceholder: 'e.g., Fight scene',
+    sceneDescriptionMlLabel: 'Scene Description (Malayalam)',
+    sceneDescriptionMlPlaceholder: 'e.g., സംഘട്ടന രംഗം',
     shootingTimeLabel: 'Shooting Time',
     participatingCastLabel: 'Participating Cast',
     noCastForSceneHint:
@@ -178,6 +180,39 @@ export const TRANSLATIONS = {
     previewSceneSchedule: 'Scene Schedule',
     previewCastReference: 'Cast Number Reference',
     previewCastCallTimes: 'Cast Call Times',
+
+    // Scene Importer
+    importScenesOpenBtn: 'Import Scenes',
+    importerTitle: 'Import Scenes from Text',
+    importerDescription:
+      'Paste one scene per line using the format below. Matched cast members will be linked automatically.',
+    importerFormatLabel: 'Supported format:',
+    importerFormatPattern:
+      'Scene Number | Shooting Time | Scene Description | Cast Members',
+    importerSampleLabel: 'Example:',
+    importerTextareaLabel: 'Scene list text',
+    importerTextareaPlaceholder:
+      '01 | 08:00 AM | Hero enters the house | Mohanlal, Actor B\n02 | 09:30 AM | Conversation at the tea shop | Mohanlal',
+    parseScenesBtn: 'Parse Scenes',
+    confirmImportBtn: 'Import Scenes',
+    importerStatusValid: 'Valid',
+    importerStatusInvalid: 'Invalid',
+    importerColStatus: 'Status',
+    importerReadyCount: (count) =>
+      `${count} valid ${count === 1 ? 'scene' : 'scenes'} ready to import`,
+    importerSkippedCount: (count) => `${count} invalid/duplicate skipped`,
+    importerNoLinesError: 'Please paste at least one scene line to parse.',
+    importerSuccessMessage: (count) =>
+      `${count} ${count === 1 ? 'scene' : 'scenes'} imported into Scene Schedule. Click Save Changes to persist.`,
+    errImportInvalidFormat:
+      'Invalid format. Use: Scene Number | Shooting Time | Description | Cast',
+    errImportMissingSceneNumber: 'Scene number is required.',
+    errImportInvalidTime: 'Invalid shooting time (e.g., 08:00 AM or 14:30).',
+    errImportMissingDescription: 'Scene description is required.',
+    errImportDuplicateScene: (num) =>
+      `Duplicate scene "${num}" (skipped).`,
+    errImportUnknownCast: (names) =>
+      `Unknown cast member(s): ${names}`,
   },
 
   ml: {
@@ -278,6 +313,8 @@ export const TRANSLATIONS = {
     sceneNumberPlaceholder: 'ഉദാ: 3',
     sceneDescriptionLabel: 'രംഗത്തിന്റെ വിവരണം',
     sceneDescriptionPlaceholder: 'ഉദാ: സംഘട്ടന രംഗം',
+    sceneDescriptionMlLabel: 'രംഗത്തിന്റെ വിവരണം (മലയാളം)',
+    sceneDescriptionMlPlaceholder: 'ഉദാ: നായകൻ വീട്ടിലേക്ക് പ്രവേശിക്കുന്നു',
     shootingTimeLabel: 'ചിത്രീകരണ സമയം',
     participatingCastLabel: 'പങ്കെടുക്കുന്ന അഭിനേതാക്കൾ',
     noCastForSceneHint:
@@ -320,6 +357,39 @@ export const TRANSLATIONS = {
     previewSceneSchedule: 'രംഗങ്ങളുടെ സമയക്രമം',
     previewCastReference: 'അഭിനേതാക്കളുടെ നമ്പർ പട്ടിക',
     previewCastCallTimes: 'അഭിനേതാക്കളുടെ റിപ്പോർട്ടിംഗ് സമയം',
+
+    // Scene Importer
+    importScenesOpenBtn: 'രംഗങ്ങൾ ഇംപോർട്ട് ചെയ്യുക',
+    importerTitle: 'ടെക്സ്റ്റിൽ നിന്ന് രംഗങ്ങൾ ഇംപോർട്ട് ചെയ്യുക',
+    importerDescription:
+      'താഴെ കാണിച്ചിരിക്കുന്ന രീതിയിൽ ഓരോ വരിയിലും ഓരോ രംഗം വീതം പേസ്റ്റ് ചെയ്യുക. നിലവിലുള്ള അഭിനേതാക്കളുമായി സ്വയമേവ ബന്ധിപ്പിക്കും.',
+    importerFormatLabel: 'പിന്തുണയ്ക്കുന്ന രീതി:',
+    importerFormatPattern:
+      'രംഗ നമ്പർ | ചിത്രീകരണ സമയം | രംഗത്തിന്റെ വിവരണം | അഭിനേതാക്കൾ',
+    importerSampleLabel: 'ഉദാഹരണം:',
+    importerTextareaLabel: 'രംഗങ്ങളുടെ പട്ടിക',
+    importerTextareaPlaceholder:
+      '01 | 08:00 AM | നായകൻ വീട്ടിലേക്ക് പ്രവേശിക്കുന്നു | മോഹൻലാൽ, നടൻ ബി\n02 | 09:30 AM | ചായക്കടയിലെ സംഭാഷണം | മോഹൻലാൽ',
+    parseScenesBtn: 'പരിശോധിക്കുക (Parse)',
+    confirmImportBtn: 'രംഗങ്ങൾ ചേർക്കുക',
+    importerStatusValid: 'ശരിയാണ്',
+    importerStatusInvalid: 'തെറ്റ്',
+    importerColStatus: 'നില',
+    importerReadyCount: (count) =>
+      `${count} ശരിയായ ${count === 1 ? 'രംഗം' : 'രംഗങ്ങൾ'} ഇംപോർട്ട് ചെയ്യാൻ തയ്യാർ`,
+    importerSkippedCount: (count) => `${count} തെറ്റായ/ആവർത്തിച്ച വരികൾ ഒഴിവാക്കി`,
+    importerNoLinesError: 'ദയവായി കുറഞ്ഞത് ഒരു രംഗമെങ്കിലും പേസ്റ്റ് ചെയ്യുക.',
+    importerSuccessMessage: (count) =>
+      `${count} ${count === 1 ? 'രംഗം' : 'രംഗങ്ങൾ'} പട്ടികയിലേക്ക് ചേർത്തു. സേവ് ചെയ്യാൻ "മാറ്റങ്ങൾ സേവ് ചെയ്യുക" ക്ലിക്ക് ചെയ്യുക.`,
+    errImportInvalidFormat:
+      'രൂപം ശരിയല്ല. ഉപയോഗിക്കുക: രംഗ നമ്പർ | സമയം | വിവരണം | അഭിനേതാക്കൾ',
+    errImportMissingSceneNumber: 'രംഗ നമ്പർ ആവശ്യമാണ്.',
+    errImportInvalidTime: 'ചിത്രീകരണ സമയം ശരിയല്ല (ഉദാ: 08:00 AM അല്ലെങ്കിൽ 14:30).',
+    errImportMissingDescription: 'രംഗത്തിന്റെ വിവരണം ആവശ്യമാണ്.',
+    errImportDuplicateScene: (num) =>
+      `"${num}" എന്ന രംഗ നമ്പർ ഇതിനകം ഉണ്ട് (ഒഴിവാക്കി).`,
+    errImportUnknownCast: (names) =>
+      `പട്ടികയിൽ ഇല്ലാത്ത അഭിനേതാക്കൾ: ${names}`,
   },
 };
 

@@ -1,7 +1,7 @@
 import { Film, Pencil, Trash2 } from 'lucide-react';
 import { formatTime12h } from '../utils/formatTime';
 import { getTranslations } from '../utils/i18n';
-import { getSceneCastDisplay } from '../utils/sortScenes';
+import { getSceneCastDisplay, getSceneDescription } from '../utils/sortScenes';
 
 export default function SceneList({
   lang = 'en',
@@ -54,7 +54,7 @@ export default function SceneList({
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm text-slate-800 dark:text-slate-200">
-                    {scene.description}
+                    {getSceneDescription(scene, lang)}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <strong className="font-medium text-slate-700 dark:text-slate-200">
@@ -119,7 +119,7 @@ export default function SceneList({
                     {scene.sceneNumber}
                   </td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                    {scene.description}
+                    {getSceneDescription(scene, lang)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-700 dark:text-slate-200">
                     {getSceneCastDisplay(scene, cast)}

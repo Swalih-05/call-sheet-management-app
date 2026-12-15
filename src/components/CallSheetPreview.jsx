@@ -5,7 +5,11 @@ import {
   formatTimestampTime,
 } from '../utils/formatTime';
 import { getTranslations } from '../utils/i18n';
-import { getSceneCastDisplay, sortScenesChronologically } from '../utils/sortScenes';
+import {
+  getSceneCastDisplay,
+  getSceneDescription,
+  sortScenesChronologically,
+} from '../utils/sortScenes';
 import { PRODUCTION_HOUSE_NAME } from '../utils/storage';
 
 export default function CallSheetPreview({ lang = 'en', callSheet }) {
@@ -96,7 +100,7 @@ export default function CallSheetPreview({ lang = 'en', callSheet }) {
                 </span>
               </div>
               <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                {scene.description}
+                {getSceneDescription(scene, lang)}
               </p>
               <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                 <strong className="font-semibold text-slate-800 dark:text-slate-200">
@@ -129,7 +133,7 @@ export default function CallSheetPreview({ lang = 'en', callSheet }) {
                     {scene.sceneNumber}
                   </td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                    {scene.description}
+                    {getSceneDescription(scene, lang)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-slate-900 dark:text-slate-100">
                     {getSceneCastDisplay(scene, castList)}

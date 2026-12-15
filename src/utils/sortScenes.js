@@ -34,3 +34,10 @@ export function getSceneCastDisplay(scene, castList) {
 
   return numbers.length > 0 ? numbers.join(', ') : '—';
 }
+
+export function getSceneDescription(scene, lang = 'en') {
+  if (lang === 'ml' && scene?.descriptionMl && scene.descriptionMl.trim()) {
+    return scene.descriptionMl;
+  }
+  return scene?.description || '';
+}

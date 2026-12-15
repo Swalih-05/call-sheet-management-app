@@ -51,6 +51,7 @@ function normalizeScene(scene, validCastIds) {
     id: scene?.id || crypto.randomUUID(),
     sceneNumber: scene?.sceneNumber || '',
     description: scene?.description || '',
+    descriptionMl: scene?.descriptionMl || '',
     shootingTime: scene?.shootingTime || '',
     castIds: rawCastIds.filter((id) => validCastIds.has(id)),
   };
