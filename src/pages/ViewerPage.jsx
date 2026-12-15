@@ -15,7 +15,7 @@ export default function ViewerPage({ lang = 'en' }) {
   if (!savedCallSheet) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-xs sm:p-12 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-neutral-200 bg-white p-8 text-center shadow-xs sm:p-12 dark:border-neutral-800 dark:bg-neutral-900">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
             <FileText className="h-6 w-6" aria-hidden="true" />
           </div>

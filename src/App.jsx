@@ -51,7 +51,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[#FAF9F5] text-neutral-900 transition-colors dark:bg-neutral-950 dark:text-neutral-100">
       <Navbar
         lang={activeLang}
         onLangChange={handleLangChange}

@@ -41,7 +41,7 @@ export default function PreviewPage({ lang = 'en' }) {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-neutral-950 shadow-xs transition-colors hover:bg-brand-hover"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t.backToCreator}</span>
@@ -95,7 +95,7 @@ export default function PreviewPage({ lang = 'en' }) {
             type="button"
             onClick={handleSharePdf}
             disabled={isSharing}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-neutral-950 shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-60"
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />
             <span>{isSharing ? t.preparingPdf : t.sharePdf}</span>

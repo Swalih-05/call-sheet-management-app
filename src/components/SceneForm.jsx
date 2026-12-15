@@ -34,7 +34,7 @@ export default function SceneForm({
   const activeCastIds = selectedCastIds.filter((id) => validCastIdSet.has(id));
 
   const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500';
+    'w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder:text-neutral-500';
 
   const labelClass =
     'mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300';
@@ -184,15 +184,15 @@ export default function SceneForm({
                   key={member.id}
                   className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-colors ${
                     checked
-                      ? 'border-indigo-300 bg-indigo-50/70 text-slate-900 dark:border-indigo-500/60 dark:bg-indigo-950/40 dark:text-slate-100'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/60'
+                      ? 'border-brand bg-brand-soft/70 text-neutral-900 dark:border-brand/70 dark:bg-brand/15 dark:text-neutral-100'
+                      : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700/60'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleCastMember(member.id)}
-                    className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 dark:border-slate-600 dark:bg-slate-700"
+                    className="h-4 w-4 rounded border-neutral-300 accent-brand focus:ring-brand dark:border-neutral-600 dark:bg-neutral-700"
                   />
                   <span className="truncate">
                     <strong className="font-semibold text-slate-900 dark:text-white">
@@ -216,7 +216,7 @@ export default function SceneForm({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="submit"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-brand/30 dark:bg-brand dark:text-neutral-950 dark:hover:bg-brand-hover"
         >
           {editingScene ? (
             <>

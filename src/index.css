@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-brand: #F5C518;
+  --color-brand-hover: #E0B20F;
+  --color-brand-soft: #FEF8DF;
+}
+
 /* Print styles for clean fallback when using browser Print -> Save as PDF */
 @media print {
   html,

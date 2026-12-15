@@ -34,31 +34,40 @@ export default function CallSheetPreview({ lang = 'en', callSheet }) {
   ];
 
   return (
-    <article className="print-sheet mx-auto max-w-4xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+    <article className="print-sheet mx-auto max-w-4xl rounded-xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10 dark:border-neutral-800 dark:bg-neutral-900">
       {/* 1. Production and Shooting Information */}
-      <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-          {callSheet.productionName || PRODUCTION_HOUSE_NAME}
-        </p>
-        <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+      <header className="border-b-2 border-brand/70 pb-6 dark:border-brand/50">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-brand">
+              {callSheet.productionName || PRODUCTION_HOUSE_NAME}
+            </p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-100">
               {t.dailyCallSheetHeading}
             </h1>
             {shootDayLabel && (
-              <p className="mt-2.5 inline-block rounded-md bg-slate-900 px-2.5 py-1 text-sm font-bold tracking-wider text-white dark:bg-indigo-600">
+              <p className="mt-2.5 inline-block rounded-md bg-neutral-900 px-2.5 py-1 text-sm font-bold tracking-wider text-brand dark:bg-brand dark:text-neutral-950">
                 {shootDayLabel}
               </p>
             )}
-            <p className="mt-2 text-xs font-semibold tracking-wider text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-xs font-semibold tracking-wider text-neutral-600 dark:text-neutral-400">
               {formatDateHeader(callSheet.shootDate, lang)}
             </p>
           </div>
-          {callSheet.lastSavedAt && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {t.lastUpdatedPrefix} {formatTimestampTime(callSheet.lastSavedAt, lang)}
-            </p>
-          )}
+
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            <img
+              src="/logo.jpg"
+              alt={`${callSheet.productionName || PRODUCTION_HOUSE_NAME} logo`}
+              className="h-14 w-14 rounded-full object-contain sm:h-16 sm:w-16"
+            />
+            {callSheet.lastSavedAt && (
+              <p className="text-right text-xs text-neutral-500 dark:text-neutral-400">
+                {t.lastUpdatedPrefix}{' '}
+                {formatTimestampTime(callSheet.lastSavedAt, lang)}
+              </p>
+            )}
+          </div>
         </div>
 
         <dl className="mt-6 grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 md:grid-cols-3 dark:border-slate-800 dark:bg-slate-800/50">
@@ -95,7 +104,7 @@ export default function CallSheetPreview({ lang = 'en', callSheet }) {
                 <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   {formatTime12h(scene.shootingTime)}
                 </span>
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-600">
+                <span className="rounded bg-neutral-900 px-2 py-0.5 text-xs font-semibold text-brand dark:bg-brand dark:text-neutral-950">
                   {t.sceneLabelPrefix} {scene.sceneNumber}
                 </span>
               </div>

@@ -13,24 +13,24 @@ export default function ShootInfoForm({ lang = 'en', data, errors, onChange }) {
   const t = getTranslations(lang);
 
   const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500';
+    'w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder:text-neutral-500';
 
   const labelClass =
-    'mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300';
+    'mb-1.5 flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-300';
 
   return (
     <section
       aria-labelledby="shoot-info-heading"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6 dark:border-neutral-800 dark:bg-neutral-900"
     >
       <div className="mb-5">
         <h2
           id="shoot-info-heading"
-          className="text-base font-semibold text-slate-900 dark:text-slate-100"
+          className="text-base font-semibold text-neutral-900 dark:text-neutral-100"
         >
           {t.shootInfoHeading}
         </h2>
-        <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
           {t.shootInfoSubtitle}
         </p>
       </div>
@@ -47,7 +47,7 @@ export default function ShootInfoForm({ lang = 'en', data, errors, onChange }) {
             value={data.productionName}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
+            className="w-full cursor-not-allowed rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300"
           />
         </div>
 

@@ -14,6 +14,7 @@ import { sortScenesChronologically } from '../utils/sortScenes';
 import {
   createEmptyCallSheet,
   loadCallSheet,
+  PRODUCTION_HOUSE_NAME,
   saveCallSheet,
 } from '../utils/storage';
 
@@ -204,13 +205,20 @@ export default function CreatorPage({ lang = 'en' }) {
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       {/* Page Header & Primary Actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            {t.creatorTitle}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            {t.creatorSubtitle}
-          </p>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo.jpg"
+            alt={`${callSheet.productionName || PRODUCTION_HOUSE_NAME} logo`}
+            className="h-11 w-11 shrink-0 rounded-full object-contain"
+          />
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+              {t.creatorTitle}
+            </h1>
+            <p className="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400">
+              {t.creatorSubtitle}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -243,7 +251,7 @@ export default function CreatorPage({ lang = 'en' }) {
       {/* 2. Cast Management */}
       <section
         aria-labelledby="cast-management-heading"
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6 dark:border-neutral-800 dark:bg-neutral-900"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
@@ -289,7 +297,7 @@ export default function CreatorPage({ lang = 'en' }) {
       {/* 3. Scene Schedule */}
       <section
         aria-labelledby="scene-management-heading"
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6 dark:border-neutral-800 dark:bg-neutral-900"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -382,7 +390,7 @@ export default function CreatorPage({ lang = 'en' }) {
         <button
           type="button"
           onClick={handleSaveCallSheet}
-          className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 sm:w-auto"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-xs transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 sm:w-auto"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
           <span>{hasSavedData ? t.saveChanges : t.saveCallSheet}</span>

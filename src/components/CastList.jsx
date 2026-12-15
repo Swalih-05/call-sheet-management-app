@@ -36,14 +36,14 @@ export default function CastList({
               key={member.id}
               className={`rounded-lg border p-3.5 ${
                 isEditing
-                  ? 'border-indigo-300 bg-indigo-50/40 dark:border-indigo-500/60 dark:bg-indigo-950/30'
-                  : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-800/40'
+                  ? 'border-brand bg-brand-soft/60 dark:border-brand/60 dark:bg-brand/10'
+                  : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/40'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-slate-900 px-1.5 text-xs font-bold text-white dark:bg-indigo-600">
+                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-neutral-900 px-1.5 text-xs font-bold text-brand dark:bg-brand dark:text-neutral-950">
                       {member.castNumber}
                     </span>
                     <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -125,8 +125,8 @@ export default function CastList({
                   key={member.id}
                   className={
                     isEditing
-                      ? 'bg-indigo-50/40 dark:bg-indigo-950/30'
-                      : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'
+                      ? 'bg-brand-soft/60 dark:bg-brand/10'
+                      : 'hover:bg-neutral-50/70 dark:hover:bg-neutral-800/40'
                   }
                 >
                   <td className="whitespace-nowrap px-4 py-3 font-bold text-slate-900 dark:text-slate-100">

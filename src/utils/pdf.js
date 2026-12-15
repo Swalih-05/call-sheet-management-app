@@ -16,6 +16,8 @@ import { PRODUCTION_HOUSE_NAME } from './storage';
 
 let cachedFontBase64 = null;
 let fontLoadPromise = null;
+let cachedLogoBase64 = null;
+let logoLoadPromise = null;
 
 function arrayBufferToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -61,7 +63,25 @@ function containsMalayalam(callSheet) {
   return textFields.some((val) => val && malayalamRegex.test(String(val)));
 }
 
+function getLogoBase64() {
+  if (cachedLogoBase64) return Promise.resolve(cachedLogoBase64);
+  if (!logoLoadPromise) {
+    logoLoadPromise = fetch('/logo.jpg')
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load logo');
+        return res.arrayBuffer();
+      })
+      .then((buf) => {
+        cachedLogoBase64 = arrayBufferToBase64(buf);
+        return cachedLogoBase64;
+      })
+      .catch(() => null);
+  }
+  return logoLoadPromise;
+}
+
 export function preloadMalayalamFont(callSheet, lang) {
+  getLogoBase64();
   if (lang === 'ml' || containsMalayalam(callSheet)) {
     getMalayalamFontBase64().catch(() => {});
   }
@@ -81,6 +101,8 @@ async function buildPdfDocument(callSheet, lang = 'en') {
     fontFamily = 'NotoSansMalayalam';
   }
 
+  const logoBase64 = await getLogoBase64();
+
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 44;
@@ -99,10 +121,23 @@ async function buildPdfDocument(callSheet, lang = 'en') {
   );
   const sortedScenes = sortScenesChronologically(callSheet.scenes || []);
 
+  // Official Production House Logo (top-right, 1:1 aspect ratio)
+  const logoSize = 54;
+  if (logoBase64) {
+    doc.addImage(
+      `data:image/jpeg;base64,${logoBase64}`,
+      'JPEG',
+      pageWidth - margin - logoSize,
+      40,
+      logoSize,
+      logoSize
+    );
+  }
+
   // 1. Production and Shooting Information
   doc.setFont(fontFamily, 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(79, 70, 229);
+  doc.setTextColor(180, 125, 0);
   doc.text(
     (callSheet.productionName || PRODUCTION_HOUSE_NAME).toUpperCase(),
     margin,
@@ -128,10 +163,10 @@ async function buildPdfDocument(callSheet, lang = 'en') {
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
   doc.text(formatDateHeader(callSheet.shootDate, lang), margin, y);
-  y += 12;
+  y = Math.max(y + 12, 40 + logoSize + 10);
 
-  doc.setDrawColor(203, 213, 225);
-  doc.setLineWidth(1);
+  doc.setDrawColor(245, 197, 24);
+  doc.setLineWidth(2);
   doc.line(margin, y, pageWidth - margin, y);
   y += 16;
 
